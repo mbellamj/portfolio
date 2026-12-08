@@ -8,7 +8,7 @@
   "brandSub": [
     {
       "type": "text",
-      "value": "APIs · SOLUTIONS · FINTECH"
+      "value": "BACKEND · SYSTEMS · PLATFORM"
     }
   ],
   "navExpertise": [
@@ -50,13 +50,13 @@
   "heroTitle1": [
     {
       "type": "text",
-      "value": "Engineering."
+      "value": "Backend & Platform Engineer"
     }
   ],
   "heroTitle2": [
     {
       "type": "text",
-      "value": "For financial services."
+      "value": "Distributed Systems & Production Reliability"
     }
   ],
   "heroCta": [
@@ -132,7 +132,7 @@
   "expertiseIntro": [
     {
       "type": "text",
-      "value": "Design, integrate, test and deliver: a technical foundation for robust, maintainable applications."
+      "value": "Designing, building, testing, deploying and operating reliable backend systems across distributed architectures."
     }
   ],
   "experienceEyebrow": [
@@ -144,14 +144,14 @@
   "experienceTitle": [
     {
       "type": "text",
-      "value": "Real systems."
+      "value": "Engineering systems."
     },
     {
       "type": "break"
     },
     {
       "type": "emphasis",
-      "value": "Concrete challenges."
+      "value": "Production responsibility."
     }
   ],
   "filterAll": [
@@ -287,7 +287,7 @@
   "contactIntro": [
     {
       "type": "text",
-      "value": "An API integration, a FinTech project or a Solutions Engineer opportunity: let’s discuss your needs."
+      "value": "Backend engineering, distributed systems, platform reliability or a technical opportunity: let's discuss your needs."
     }
   ],
   "nameLabel": [
@@ -384,14 +384,14 @@
   "footerNote": [
     {
       "type": "text",
-      "value": "The rigor of code."
+      "value": "Engineering with rigor."
     },
     {
       "type": "break"
     },
     {
       "type": "text",
-      "value": "Financial insight. Client understanding."
+      "value": "Reliable systems. Measurable outcomes."
     }
   ],
   "backTop": [
