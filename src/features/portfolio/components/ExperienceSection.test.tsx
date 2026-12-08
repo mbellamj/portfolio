@@ -3,6 +3,9 @@ import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { I18nProvider } from '@/shared/i18n/I18nProvider';
 import portfolio from '../data/portfolio.json';
+import { portfolioSchema } from '../data/schema';
+
+const experiences = portfolioSchema.parse(portfolio).experiences;
 import { ExperienceSection } from './ExperienceSection';
 
 function renderSection() {
@@ -19,7 +22,7 @@ function renderSection() {
     const [selectedIds, setSelectedIds] = useState<string[]>([]);
     return <I18nProvider>
       <ExperienceSection
-        items={portfolio.experiences}
+        items={experiences}
         selectedIds={selectedIds}
         isSelectionMode={selectionMode}
         onEnableSelection={() => { handlers.onEnableSelection(); setSelectionMode(true); }}
@@ -29,7 +32,7 @@ function renderSection() {
           handlers.onToggle(id);
           setSelectedIds(current => current.includes(id) ? current.filter(item => item !== id) : [...current, id]);
         }}
-        onSelectAll={() => { handlers.onSelectAll(); setSelectedIds(portfolio.experiences.map(item => item.id)); }}
+        onSelectAll={() => { handlers.onSelectAll(); setSelectedIds(experiences.map(item => item.id)); }}
         onClear={() => { handlers.onClear(); setSelectedIds([]); }}
       />
     </I18nProvider>;
@@ -49,7 +52,7 @@ describe('ExperienceSection CV selection', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Activer la sélection des expériences pour le CV' }));
     expect(handlers.onEnableSelection).toHaveBeenCalledOnce();
     expect(screen.getByText('0 expérience(s) retenue(s)')).toBeInTheDocument();
-    expect(screen.getAllByRole('checkbox')).toHaveLength(portfolio.experiences.length);
+    expect(screen.getAllByRole('checkbox')).toHaveLength(experiences.length);
     expect(screen.getByRole('button', { name: 'Télécharger le CV personnalisé' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Tout inclure' })).toBeEnabled();
   });
@@ -61,7 +64,7 @@ describe('ExperienceSection CV selection', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Tout inclure' }));
     fireEvent.click(screen.getByRole('button', { name: 'Tout retirer' }));
     fireEvent.click(screen.getByRole('button', { name: 'Fermer' }));
-    expect(handlers.onToggle).toHaveBeenCalledWith(portfolio.experiences[0]!.id);
+    expect(handlers.onToggle).toHaveBeenCalledWith(experiences[0]!.id);
     expect(handlers.onSelectAll).toHaveBeenCalledOnce();
     expect(handlers.onClear).toHaveBeenCalledOnce();
     expect(handlers.onExitSelection).toHaveBeenCalledOnce();
