@@ -77,3 +77,12 @@ html[lang=en] .hero h1{font-size:clamp(51px,4.8vw,68px)}html[lang=en] .hero h1 e
   .cv-selection-panel>.button{width:100%;justify-content:space-between}
   .cv-selection-toolbar{font-size:9px}
 }
+
+/* Compact CV selection action and footer download */
+.cv-selection-trigger{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;min-width:34px;padding:0;border:1px solid #cbd3bf;border-radius:50%;background:#f8f8ef;color:#435638;font-size:22px;line-height:1;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.cv-selection-trigger:hover{background:#e2e9d7;border-color:#aab995;transform:translateY(-1px)}
+.cv-selection-trigger span{display:block;transform:translateY(-2px);letter-spacing:1px}
+.footer-actions{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.footer-cv-download{font-weight:600}
+@media(max-width:800px){.cv-selection-trigger{align-self:flex-start}.footer-actions{gap:20px}}
+@media print{.footer-actions{display:none!important}}
