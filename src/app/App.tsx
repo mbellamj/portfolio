@@ -22,8 +22,15 @@ export function App({ repository }: { repository?: PortfolioRepository }) {
   const query = usePortfolio(repository);
   const [selection, setSelection] = useState<ContactSelection | null>(null);
   const [isCvSelectionMode, setIsCvSelectionMode] = useState(false);
-  const [selectedExperienceIds, setSelectedExperienceIds] = useState<string[]>([]);\n  const [printRequested, setPrintRequested] = useState(false);
-  const name = query.data?.profile.name ?? 'Marco Mbella';\n\n  useEffect(() => {\n    if (!printRequested) return;\n    window.print();\n    setPrintRequested(false);\n  }, [printRequested, selectedExperienceIds]);
+  const [selectedExperienceIds, setSelectedExperienceIds] = useState<string[]>([]);
+  const [printRequested, setPrintRequested] = useState(false);
+  const name = query.data?.profile.name ?? 'Marco Mbella';
+
+  useEffect(() => {
+    if (!printRequested) return;
+    window.print();
+    setPrintRequested(false);
+  }, [printRequested, selectedExperienceIds]);
 
   useEffect(() => {
     document.title = `${name} — ${locale === 'fr' ? 'Ingénieur logiciel & conseiller financier' : 'Software Engineer & Financial Advisor'}`;
@@ -48,7 +55,11 @@ export function App({ repository }: { repository?: PortfolioRepository }) {
     setSelectedExperienceIds(current => current.includes(id) ? current.filter(item => item !== id) : [...current, id]);
   }
   function selectAllExperiences() { setSelectedExperienceIds(data.experiences.map(experience => experience.id)); }
-  function clearExperiences() { setSelectedExperienceIds([]); }\n  function downloadLightCv() {\n    setSelectedExperienceIds(data.experiences.filter(experience => experience.category === 'engineering').map(experience => experience.id));\n    setPrintRequested(true);\n  }
+  function clearExperiences() { setSelectedExperienceIds([]); }
+  function downloadLightCv() {
+    setSelectedExperienceIds(data.experiences.filter(experience => experience.category === 'engineering').map(experience => experience.id));
+    setPrintRequested(true);
+  }
 
   return <>
     <a className="skip" href="#main"><Copy message="skip" /></a>
