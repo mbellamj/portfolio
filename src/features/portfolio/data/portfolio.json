@@ -11,8 +11,8 @@
       "en": "Backend Engineering · Distributed Systems · DevOps"
     },
     "bio": {
-      "fr": "Ingénieur logiciel spécialisé en backend et systèmes distribués, je conçois et fais évoluer des services indépendants, des API et des architectures asynchrones. Mon expérience couvre Java, Python et Node.js / NestJS, l’automatisation CI/CD, le provisionnement d’infrastructures, ainsi que l’observabilité et le RUN des applications en production. J’interviens de la conception technique à l’exploitation, avec une attention particulière portée à la résilience, à la qualité et aux enjeux métier.",
-      "en": "Backend-focused software engineer experienced in distributed systems, independent services and asynchronous architectures. I work across Java, Python and Node.js / NestJS, CI/CD automation, infrastructure provisioning, and production observability and operations. From technical design to RUN, I focus on resilience, software quality and business outcomes."
+      "fr": "Ingénieur logiciel spécialisé en backend et systèmes distribués, je conçois et fais évoluer des services indépendants, des API et des architectures asynchrones. Je m’appuie sur Clean Architecture dans mes projets et travaille avec Java, Python et Node.js / NestJS, les pratiques TDD/BDD, l’automatisation CI/CD, le cloud et l’observabilité des applications en production.",
+      "en": "Backend-focused software engineer experienced in distributed systems, independent services and asynchronous architectures. I apply Clean Architecture across my projects and work with Java, Python and Node.js / NestJS, TDD/BDD practices, CI/CD automation, cloud platforms, and production observability."
     },
     "cvAsset": "assets/marco-mbella-cv-backend-platform.pdf"
   },
@@ -135,10 +135,11 @@
         "en": "Distributed systems & resilience"
       },
       "description": {
-        "fr": "Microservices, échanges asynchrones, messagerie, idempotence, retry, circuit breaker et stratégies PRA.",
-        "en": "Microservices, asynchronous communication, messaging, idempotency, retries, circuit breakers and disaster recovery strategies."
+        "fr": "Clean Architecture appliquée aux projets, microservices, échanges asynchrones, messagerie, idempotence, retry, circuit breaker et stratégies PRA.",
+        "en": "Clean Architecture applied across projects, microservices, asynchronous communication, messaging, idempotency, retries, circuit breakers and disaster recovery strategies."
       },
       "technologies": [
+        "Clean Architecture",
         "Microservices",
         "Event-driven architecture",
         "Kafka",
@@ -157,19 +158,23 @@
         "en": "DevOps & cloud"
       },
       "description": {
-        "fr": "Automatisation des builds et déploiements, pipelines YAML et Infrastructure as Code sur Azure et autres environnements.",
-        "en": "Automated builds and deployments, YAML pipelines and Infrastructure as Code across Azure and other environments."
+        "fr": "Automatisation des builds et déploiements, pipelines YAML, gestion de configuration et Infrastructure as Code sur plusieurs environnements cloud.",
+        "en": "Automated builds and deployments, YAML pipelines, configuration management and Infrastructure as Code across multiple cloud environments."
       },
       "technologies": [
         "Jenkins",
         "GitLab CI/CD",
+        "GitHub Actions",
         "Azure DevOps",
         "YAML pipelines",
-        "Microsoft Bicep",
+        "Ansible",
         "Terraform",
+        "Microsoft Bicep",
         "Docker",
         "Kubernetes",
-        "GitHub Actions"
+        "Azure",
+        "AWS",
+        "GCP"
       ]
     },
     {
@@ -180,17 +185,22 @@
         "en": "Testing & software quality"
       },
       "description": {
-        "fr": "Tests unitaires, d’intégration et end-to-end, revues de code et contrôles automatisés de qualité.",
-        "en": "Unit, integration and end-to-end testing, code reviews and automated quality gates."
+        "fr": "Pratiques TDD et BDD, tests unitaires, d’intégration et end-to-end, revues de code et contrôles automatisés de qualité.",
+        "en": "TDD and BDD practices, unit, integration and end-to-end testing, code reviews and automated quality gates."
       },
       "technologies": [
+        "TDD",
+        "BDD",
         "Unit testing",
         "Integration testing",
         "End-to-end testing",
         "Code review",
-        "SonarCloud",
         "Jest",
-        "Pytest"
+        "Pytest",
+        "Karma",
+        "Cucumber",
+        "SonarCloud",
+        "Azure Test Plans"
       ]
     },
     {
@@ -343,6 +353,10 @@
         {
           "fr": "Docker",
           "en": "Docker"
+        },
+        {
+          "fr": "Clean Architecture",
+          "en": "Clean Architecture"
         }
       ]
     },
@@ -424,6 +438,10 @@
         {
           "fr": "SonarCloud",
           "en": "SonarCloud"
+        },
+        {
+          "fr": "Clean Architecture",
+          "en": "Clean Architecture"
         }
       ]
     },
@@ -505,6 +523,10 @@
         {
           "fr": "Circuit Breaker",
           "en": "Circuit Breaker"
+        },
+        {
+          "fr": "Clean Architecture",
+          "en": "Clean Architecture"
         }
       ]
     },
@@ -554,6 +576,10 @@
         {
           "fr": "Kibana",
           "en": "Kibana"
+        },
+        {
+          "fr": "Clean Architecture",
+          "en": "Clean Architecture"
         }
       ]
     }
