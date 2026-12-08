@@ -13,7 +13,7 @@ describe('portfolio interactions', () => {
     expect(container.querySelectorAll('.profile-strip svg')).toHaveLength(4);
     expect(screen.getByText('4 ans')).toBeInTheDocument();
     expect(screen.getByText('Norauto International')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Télécharger mon CV/ })).toBeInTheDocument();
+    expect(container.querySelector('.hero .cv-download-button')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Switch to English' }));
     expect(screen.getByText('4 years')).toBeInTheDocument();
     expect(screen.getByText('Since 2025')).toBeInTheDocument();
@@ -52,5 +52,27 @@ describe('portfolio interactions', () => {
     render(<AppProviders><App repository={{ initialData: undefined, read: async () => { throw new ApiErrorForTest(); } }} /></AppProviders>);
     expect(await screen.findByRole('button', { name: 'Réessayer' }, { timeout: 5000 })).toBeInTheDocument();
   });
+  it('prints only engineering experience in the French light CV', async () => {
+    const { container } = renderApp();
+    vi.stubGlobal('print', vi.fn());
+    fireEvent.click(container.querySelector('.hero .cv-download-button')!);
+    await waitFor(() => expect(window.print).toHaveBeenCalledOnce());
+    expect(container.querySelector('.print-cv-header')?.textContent).toContain('Ingénieur Backend & Platform');
+    expect(container.querySelectorAll('.print-experience')).toHaveLength(4);
+    expect(container.querySelector('.print-cv')?.textContent).not.toContain('Smart Engine Advisory');
+    expect(container.querySelector('.print-experience')?.textContent).toContain('SAEGUS');
+  });
+  it('uses the active English locale when printing the light CV', async () => {
+    const { container } = renderApp();
+    vi.stubGlobal('print', vi.fn());
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to English' }));
+    fireEvent.click(container.querySelector('.hero .cv-download-button')!);
+    await waitFor(() => expect(window.print).toHaveBeenCalledOnce());
+    expect(container.querySelector('.print-cv-header')?.textContent).toContain('Backend & Platform Engineer');
+    expect(container.querySelector('.print-cv')?.textContent).toContain('Professional Experience');
+    expect(container.querySelector('.print-experience')?.textContent).toContain('SAEGUS');
+    expect(container.querySelector('.print-cv')?.textContent).not.toContain('Smart Engine Advisory');
+  });
+
 });
 class ApiErrorForTest extends Error { }
