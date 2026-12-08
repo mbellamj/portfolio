@@ -2,7 +2,7 @@ import { Copy } from '@/shared/i18n/Copy';
 import { useI18n } from '@/shared/i18n/I18nProvider';
 import type { Portfolio } from '../data/schema';
 
-export function Hero({ profile, selectedCount, onDownload }: { profile: Portfolio['profile']; selectedCount: number; onDownload: () => void }) {
+export function Hero({ profile, onDownloadCv }: { profile: Portfolio['profile']; onDownloadCv: () => void }) {
   const { locale } = useI18n();
   return <section className="hero wrap" aria-labelledby="hero-title">
     <div className="hero-copy">
@@ -11,11 +11,10 @@ export function Hero({ profile, selectedCount, onDownload }: { profile: Portfoli
       <p className="hero-description">{profile.bio[locale]}</p>
       <div className="hero-actions">
         <a className="button" href="#contact"><span><Copy message="heroCta" /></span><span aria-hidden="true">↗</span></a>
-        <button className="text-link cv-download-button" type="button" onClick={onDownload} disabled={selectedCount === 0}>
+        <button className="text-link cv-download-button" type="button" onClick={onDownloadCv}>
           <span><Copy message="downloadCv" /></span><span aria-hidden="true">↓</span>
         </button>
       </div>
-      <p className="cv-download-hint">{locale === 'fr' ? `Le CV inclura ${selectedCount} expérience(s) sélectionnée(s). Choisissez « Enregistrer au format PDF » dans la fenêtre d’impression.` : `The résumé will include ${selectedCount} selected experience(s). Choose “Save as PDF” in the print dialog.`}</p>
       <div className="hero-location"><span aria-hidden="true">⌁</span><span>{profile.location[locale]} · <Copy message="spokenLanguages" /></span></div>
     </div>
     <figure className="system-figure">
