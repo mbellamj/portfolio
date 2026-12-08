@@ -1,9 +1,8 @@
 import { Copy } from '@/shared/i18n/Copy';
 import { useI18n } from '@/shared/i18n/I18nProvider';
-import { assetUrl } from '@/shared/lib/assets';
 import type { Portfolio } from '../data/schema';
 
-export function Hero({ profile }: { profile: Portfolio['profile'] }) {
+export function Hero({ profile, onDownloadCv }: { profile: Portfolio['profile']; onDownloadCv: () => void }) {
   const { locale } = useI18n();
   return <section className="hero wrap" aria-labelledby="hero-title">
     <div className="hero-copy">
