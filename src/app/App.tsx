@@ -22,8 +22,8 @@ export function App({ repository }: { repository?: PortfolioRepository }) {
   const query = usePortfolio(repository);
   const [selection, setSelection] = useState<ContactSelection | null>(null);
   const [isCvSelectionMode, setIsCvSelectionMode] = useState(false);
-  const [selectedExperienceIds, setSelectedExperienceIds] = useState<string[]>([]);
-  const name = query.data?.profile.name ?? 'Marco Mbella';
+  const [selectedExperienceIds, setSelectedExperienceIds] = useState<string[]>([]);\n  const [printRequested, setPrintRequested] = useState(false);
+  const name = query.data?.profile.name ?? 'Marco Mbella';\n\n  useEffect(() => {\n    if (!printRequested) return;\n    window.print();\n    setPrintRequested(false);\n  }, [printRequested, selectedExperienceIds]);
 
   useEffect(() => {
     document.title = `${name} — ${locale === 'fr' ? 'Ingénieur logiciel & conseiller financier' : 'Software Engineer & Financial Advisor'}`;
@@ -48,7 +48,7 @@ export function App({ repository }: { repository?: PortfolioRepository }) {
     setSelectedExperienceIds(current => current.includes(id) ? current.filter(item => item !== id) : [...current, id]);
   }
   function selectAllExperiences() { setSelectedExperienceIds(data.experiences.map(experience => experience.id)); }
-  function clearExperiences() { setSelectedExperienceIds([]); }
+  function clearExperiences() { setSelectedExperienceIds([]); }\n  function downloadLightCv() {\n    setSelectedExperienceIds(data.experiences.filter(experience => experience.category === 'engineering').map(experience => experience.id));\n    setPrintRequested(true);\n  }
 
   return <>
     <a className="skip" href="#main"><Copy message="skip" /></a>
@@ -56,7 +56,7 @@ export function App({ repository }: { repository?: PortfolioRepository }) {
       <Header name={data.profile.name} />
       {query.isError && <p className="refresh-warning" role="status">{locale === 'fr' ? 'La dernière version enregistrée du contenu est affichée.' : 'The last cached content is being displayed.'}</p>}
       <main id="main">
-        <Hero profile={data.profile} />
+        <Hero profile={data.profile} onDownloadCv={downloadLightCv} />
         <Highlights items={data.highlights} />
         <Expertise items={data.skills} />
         <ExperienceSection
@@ -75,7 +75,7 @@ export function App({ repository }: { repository?: PortfolioRepository }) {
         <EducationSection items={data.education} />
         <ContactSection profile={data.profile} selection={selection} />
       </main>
-      <Footer profile={data.profile} />
+      <Footer profile={data.profile} onDownloadCv={downloadLightCv} />
     </div>
     <section className="print-cv" aria-label={locale === 'fr' ? 'Version imprimable du CV' : 'Printable résumé'}>
       <header className="print-cv-header">
