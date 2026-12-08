@@ -86,3 +86,7 @@ html[lang=en] .hero h1{font-size:clamp(51px,4.8vw,68px)}html[lang=en] .hero h1 e
 .footer-cv-download{font-weight:600}
 @media(max-width:800px){.cv-selection-trigger{align-self:flex-start}.footer-actions{gap:20px}}
 @media print{.footer-actions{display:none!important}}
+
+/* Keep the overflow action alongside the experience filters */
+@media(min-width:801px){.experience-controls{flex-direction:row;align-items:center;gap:12px}.cv-selection-trigger{align-self:center;margin-bottom:7px}}
+@media(max-width:800px){.experience-controls{flex-direction:column;align-items:flex-start}}
