@@ -11,9 +11,9 @@ export function Hero({ profile, onDownloadCv }: { profile: Portfolio['profile'];
       <p className="hero-description">{profile.bio[locale]}</p>
       <div className="hero-actions">
         <a className="button" href="#contact"><span><Copy message="heroCta" /></span><span aria-hidden="true">↗</span></a>
-        <a className="text-link cv-download-button" href={assetUrl(profile.cvAsset)} download>
+        <button className="text-link cv-download-button" type="button" onClick={onDownloadCv}>
           <span><Copy message="downloadCv" /></span><span aria-hidden="true">↓</span>
-        </a>
+        </button>
       </div>
       <div className="hero-location"><span aria-hidden="true">⌁</span><span>{profile.location[locale]} · <Copy message="spokenLanguages" /></span></div>
     </div>
