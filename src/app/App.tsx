@@ -26,11 +26,6 @@ export function App({ repository }: { repository?: PortfolioRepository }) {
   const name = query.data?.profile.name ?? 'Marco Mbella';
 
   useEffect(() => {
-    if (!query.data) return;
-    setSelectedExperienceIds(query.data.experiences.map(experience => experience.id));
-  }, [query.data]);
-
-  useEffect(() => {
     document.title = `${name} — ${locale === 'fr' ? 'Ingénieur logiciel & conseiller financier' : 'Software Engineer & Financial Advisor'}`;
     const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if (meta && query.data) meta.content = query.data.profile.bio[locale];
@@ -68,8 +63,8 @@ export function App({ repository }: { repository?: PortfolioRepository }) {
           items={data.experiences}
           selectedIds={selectedExperienceIds}
           isSelectionMode={isCvSelectionMode}
-          onEnableSelection={() => setIsCvSelectionMode(true)}
-          onExitSelection={() => setIsCvSelectionMode(false)}
+          onEnableSelection={() => { setSelectedExperienceIds([]); setIsCvSelectionMode(true); }}
+          onExitSelection={() => { setIsCvSelectionMode(false); setSelectedExperienceIds([]); }}
           onDownload={() => window.print()}
           onToggle={toggleExperience}
           onSelectAll={selectAllExperiences}
