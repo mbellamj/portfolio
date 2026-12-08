@@ -21,6 +21,7 @@ export function App({ repository }: { repository?: PortfolioRepository }) {
   const { locale, toggleLocale } = useI18n();
   const query = usePortfolio(repository);
   const [selection, setSelection] = useState<ContactSelection | null>(null);
+  const [isCvSelectionMode, setIsCvSelectionMode] = useState(false);
   const [selectedExperienceIds, setSelectedExperienceIds] = useState<string[]>([]);
   const name = query.data?.profile.name ?? 'Marco Mbella';
 
@@ -60,10 +61,20 @@ export function App({ repository }: { repository?: PortfolioRepository }) {
       <Header name={data.profile.name} />
       {query.isError && <p className="refresh-warning" role="status">{locale === 'fr' ? 'La dernière version enregistrée du contenu est affichée.' : 'The last cached content is being displayed.'}</p>}
       <main id="main">
-        <Hero profile={data.profile} selectedCount={selectedExperiences.length} onDownload={() => window.print()} />
+        <Hero profile={data.profile} />
         <Highlights items={data.highlights} />
         <Expertise items={data.skills} />
-        <ExperienceSection items={data.experiences} selectedIds={selectedExperienceIds} onToggle={toggleExperience} onSelectAll={selectAllExperiences} onClear={clearExperiences} />
+        <ExperienceSection
+          items={data.experiences}
+          selectedIds={selectedExperienceIds}
+          isSelectionMode={isCvSelectionMode}
+          onEnableSelection={() => setIsCvSelectionMode(true)}
+          onExitSelection={() => setIsCvSelectionMode(false)}
+          onDownload={() => window.print()}
+          onToggle={toggleExperience}
+          onSelectAll={selectAllExperiences}
+          onClear={clearExperiences}
+        />
         <FreelanceSection items={data.freelance} />
         <ServicesSection items={data.services} onSelect={selectService} />
         <EducationSection items={data.education} />
@@ -74,7 +85,7 @@ export function App({ repository }: { repository?: PortfolioRepository }) {
     <section className="print-cv" aria-label={locale === 'fr' ? 'Version imprimable du CV' : 'Printable résumé'}>
       <header className="print-cv-header">
         <h1>{data.profile.name}</h1>
-        <p>{locale === 'fr' ? 'Backend & Platform Engineer' : 'Backend & Platform Engineer'} · {data.profile.location[locale]}</p>
+        <p>Backend & Platform Engineer · {data.profile.location[locale]}</p>
         <p>{data.profile.email}</p>
         <h2>{locale === 'fr' ? 'Profil' : 'Profile'}</h2>
         <p>{data.profile.bio[locale]}</p>
