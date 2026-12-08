@@ -8,7 +8,7 @@
   "brandSub": [
     {
       "type": "text",
-      "value": "API · SOLUTIONS · FINTECH"
+      "value": "BACKEND · SYSTÈMES · PLATEFORME"
     }
   ],
   "navExpertise": [
@@ -50,13 +50,13 @@
   "heroTitle1": [
     {
       "type": "text",
-      "value": "Ingénieur logiciel"
+      "value": "Ingénieur Backend & Platform"
     }
   ],
   "heroTitle2": [
     {
       "type": "text",
-      "value": "FinTech & transformation des entreprises"
+      "value": "Systèmes distribués & fiabilité en production"
     }
   ],
   "heroCta": [
@@ -132,7 +132,7 @@
   "expertiseIntro": [
     {
       "type": "text",
-      "value": "Concevoir, intégrer, tester et livrer : un socle technique pour des applications robustes et maintenables."
+      "value": "Concevoir, développer, tester, déployer et exploiter des systèmes backend fiables au sein d’architectures distribuées."
     }
   ],
   "experienceEyebrow": [
@@ -144,14 +144,14 @@
   "experienceTitle": [
     {
       "type": "text",
-      "value": "Des systèmes réels."
+      "value": "Des systèmes d’ingénierie."
     },
     {
       "type": "break"
     },
     {
       "type": "emphasis",
-      "value": "Des enjeux concrets."
+      "value": "La responsabilité de la production."
     }
   ],
   "filterAll": [
@@ -287,7 +287,7 @@
   "contactIntro": [
     {
       "type": "text",
-      "value": "Une intégration API, un projet FinTech ou une opportunité de Solutions Engineer : échangeons sur vos besoins."
+      "value": "Backend engineering, systèmes distribués, fiabilité des plateformes ou opportunité technique : échangeons sur vos besoins."
     }
   ],
   "nameLabel": [
@@ -384,14 +384,14 @@
   "footerNote": [
     {
       "type": "text",
-      "value": "La rigueur du code."
+      "value": "La rigueur de l’ingénierie."
     },
     {
       "type": "break"
     },
     {
       "type": "text",
-      "value": "Le regard financier. La relation client."
+      "value": "Des systèmes fiables. Des résultats mesurables."
     }
   ],
   "backTop": [

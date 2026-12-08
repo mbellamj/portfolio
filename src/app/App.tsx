@@ -21,7 +21,14 @@ export function App({ repository }: { repository?: PortfolioRepository }) {
   const { locale, toggleLocale } = useI18n();
   const query = usePortfolio(repository);
   const [selection, setSelection] = useState<ContactSelection | null>(null);
+  const [selectedExperienceIds, setSelectedExperienceIds] = useState<string[]>([]);
   const name = query.data?.profile.name ?? 'Marco Mbella';
+
+  useEffect(() => {
+    if (!query.data) return;
+    setSelectedExperienceIds(query.data.experiences.map(experience => experience.id));
+  }, [query.data]);
+
   useEffect(() => {
     document.title = `${name} — ${locale === 'fr' ? 'Ingénieur logiciel & conseiller financier' : 'Software Engineer & Financial Advisor'}`;
     const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
@@ -32,16 +39,68 @@ export function App({ repository }: { repository?: PortfolioRepository }) {
       canonical.href = appConfig.siteUrl;
     }
   }, [locale, name, query.data]);
+
   if (query.isPending || !query.data) return <main className="async-state">
     <button className="language" type="button" onClick={toggleLocale}>{locale === 'fr' ? 'EN' : 'FR'}</button>
-    {query.isError ? <div role="alert"><h1>{locale === 'fr' ? 'Le contenu est indisponible.' : 'The content is unavailable.'}</h1><p>{locale === 'fr' ? 'Vérifiez la connexion ou réessayez.' : 'Check your connection or try again.'}</p><button className="button" type="button" onClick={() => void query.refetch()}>{locale === 'fr' ? 'Réessayer' : 'Try again'}</button></div> : <p role="status">{locale === 'fr' ? 'Chargement du portfolio…' : 'Loading the portfolio…'}</p>}
+    {query.isError ? <div role="alert"><h1>{locale === 'fr' ? 'Le contenu est indisponible.' : 'The content is unavailable.'}</h1><p>{locale === 'fr' ? 'Vérifiez la connexion ou réessayez.' : 'Check the connection or try again.'}</p><button className="button" type="button" onClick={() => void query.refetch()}>{locale === 'fr' ? 'Réessayer' : 'Try again'}</button></div> : <p role="status">{locale === 'fr' ? 'Chargement du portfolio…' : 'Loading the portfolio…'}</p>}
   </main>;
+
   const data = query.data;
+  const selectedExperiences = data.experiences.filter(experience => selectedExperienceIds.includes(experience.id));
   function selectService(type: ServiceId) { setSelection(current => ({ type, revision: (current?.revision ?? 0) + 1 })); }
+  function toggleExperience(id: string) {
+    setSelectedExperienceIds(current => current.includes(id) ? current.filter(item => item !== id) : [...current, id]);
+  }
+  function selectAllExperiences() { setSelectedExperienceIds(data.experiences.map(experience => experience.id)); }
+  function clearExperiences() { setSelectedExperienceIds([]); }
+
   return <>
-    <a className="skip" href="#main"><Copy message="skip" /></a><Header name={data.profile.name} />
-    {query.isError && <p className="refresh-warning" role="status">{locale === 'fr' ? 'La dernière version enregistrée du contenu est affichée.' : 'The last cached content is being displayed.'}</p>}
-    <main id="main"><Hero profile={data.profile} /><Highlights items={data.highlights} /><Expertise items={data.skills} /><ExperienceSection items={data.experiences} /><FreelanceSection items={data.freelance} /><ServicesSection items={data.services} onSelect={selectService} /><EducationSection items={data.education} /><ContactSection profile={data.profile} selection={selection} /></main>
-    <Footer profile={data.profile} />
+    <a className="skip" href="#main"><Copy message="skip" /></a>
+    <div className="portfolio-content">
+      <Header name={data.profile.name} />
+      {query.isError && <p className="refresh-warning" role="status">{locale === 'fr' ? 'La dernière version enregistrée du contenu est affichée.' : 'The last cached content is being displayed.'}</p>}
+      <main id="main">
+        <Hero profile={data.profile} selectedCount={selectedExperiences.length} onDownload={() => window.print()} />
+        <Highlights items={data.highlights} />
+        <Expertise items={data.skills} />
+        <ExperienceSection items={data.experiences} selectedIds={selectedExperienceIds} onToggle={toggleExperience} onSelectAll={selectAllExperiences} onClear={clearExperiences} />
+        <FreelanceSection items={data.freelance} />
+        <ServicesSection items={data.services} onSelect={selectService} />
+        <EducationSection items={data.education} />
+        <ContactSection profile={data.profile} selection={selection} />
+      </main>
+      <Footer profile={data.profile} />
+    </div>
+    <section className="print-cv" aria-label={locale === 'fr' ? 'Version imprimable du CV' : 'Printable résumé'}>
+      <header className="print-cv-header">
+        <h1>{data.profile.name}</h1>
+        <p>{locale === 'fr' ? 'Backend & Platform Engineer' : 'Backend & Platform Engineer'} · {data.profile.location[locale]}</p>
+        <p>{data.profile.email}</p>
+        <h2>{locale === 'fr' ? 'Profil' : 'Profile'}</h2>
+        <p>{data.profile.bio[locale]}</p>
+      </header>
+      <section>
+        <h2>{locale === 'fr' ? 'Expériences professionnelles' : 'Professional Experience'}</h2>
+        {selectedExperiences.length === 0 && <p>{locale === 'fr' ? 'Aucune expérience sélectionnée.' : 'No experience selected.'}</p>}
+        {selectedExperiences.map(experience => <article className="print-experience" key={experience.id}>
+          <div className="print-experience-heading">
+            <h3>{experience.role[locale]} · {experience.company}</h3>
+            <span>{experience.dates[locale]}</span>
+          </div>
+          <p className="print-location">{experience.location}</p>
+          <p>{experience.summary[locale]}</p>
+          <ul>{experience.contributions[locale].map((line, index) => <li key={index}>{line}</li>)}</ul>
+          <p className="print-technologies"><strong>{locale === 'fr' ? 'Technologies :' : 'Technologies:'}</strong> {experience.technologies.map(item => item[locale]).join(' · ')}</p>
+        </article>)}
+      </section>
+      <section className="print-skills">
+        <h2>{locale === 'fr' ? 'Compétences techniques' : 'Technical Skills'}</h2>
+        {data.skills.map(skill => <p key={skill.id}><strong>{skill.title[locale]}:</strong> {skill.technologies.join(' · ')}</p>)}
+      </section>
+      <section className="print-education">
+        <h2>{locale === 'fr' ? 'Formation & certifications' : 'Education & Certifications'}</h2>
+        {data.education.map(item => <p key={item.id}><strong>{item.title[locale]}</strong> · {item.dates[locale]} · {item.description[locale].join(' · ')}</p>)}
+      </section>
+    </section>
   </>;
 }
