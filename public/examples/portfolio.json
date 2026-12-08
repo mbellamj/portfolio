@@ -452,7 +452,8 @@
           "Mise en œuvre de flux asynchrones et événementiels avec Kafka et RabbitMQ, ainsi que d’intégrations REST entre services.",
           "Conception et mise en œuvre de stratégies de résilience et de reprise après incident (PRA), avec gestion des erreurs, retry et circuit breaker développé en interne.",
           "Prise en charge du RUN : création de dashboards Datadog, suivi des logs, métriques, APM / traces distribuées, alertes et KPI métier.",
-          "Participation au diagnostic et à la résolution des incidents de production, en coordination avec les équipes d’astreinte pour accélérer leur prise en charge.",
+          "Contribution à la diminution des incidents de production grâce à une détection plus rapide et à la coordination avec les équipes d’astreinte.",
+          "Contribution à la réduction des temps de déploiement des applications grâce à l’amélioration des pratiques de livraison.",
           "Contribution aux tests unitaires, d’intégration et end-to-end ainsi qu’aux revues de code.",
           "Intervention dans un périmètre applicatif couvrant principalement la France, la Pologne et l’Allemagne."
         ],
@@ -462,7 +463,8 @@
           "Implemented asynchronous and event-driven flows with Kafka and RabbitMQ, alongside REST integrations between services.",
           "Designed and implemented resilience and disaster recovery strategies, including error handling, retry policies and an internally developed circuit breaker.",
           "Owned production RUN activities including Datadog dashboards, logs, metrics, APM / distributed tracing, alerting and business KPI monitoring.",
-          "Contributed to production incident investigation and resolution, coordinating with on-call teams to accelerate response.",
+          "Helped reduce production incidents through faster detection and coordinated response with on-call teams.",
+          "Contributed to shorter application deployment times by improving release and delivery practices.",
           "Contributed to unit, integration and end-to-end testing, as well as code reviews.",
           "Worked within an application scope primarily covering France, Poland and Germany."
         ]
