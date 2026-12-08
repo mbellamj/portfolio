@@ -16,17 +16,21 @@ function renderSection() {
   };
   function Harness() {
     const [selectionMode, setSelectionMode] = useState(false);
+    const [selectedIds, setSelectedIds] = useState<string[]>([]);
     return <I18nProvider>
       <ExperienceSection
         items={portfolio.experiences}
-        selectedIds={[]}
+        selectedIds={selectedIds}
         isSelectionMode={selectionMode}
         onEnableSelection={() => { handlers.onEnableSelection(); setSelectionMode(true); }}
         onExitSelection={() => { handlers.onExitSelection(); setSelectionMode(false); }}
         onDownload={handlers.onDownload}
-        onToggle={handlers.onToggle}
-        onSelectAll={handlers.onSelectAll}
-        onClear={handlers.onClear}
+        onToggle={(id) => {
+          handlers.onToggle(id);
+          setSelectedIds(current => current.includes(id) ? current.filter(item => item !== id) : [...current, id]);
+        }}
+        onSelectAll={() => { handlers.onSelectAll(); setSelectedIds(portfolio.experiences.map(item => item.id)); }}
+        onClear={() => { handlers.onClear(); setSelectedIds([]); }}
       />
     </I18nProvider>;
   }
