@@ -13,10 +13,10 @@ describe('portfolio interactions', () => {
     expect(container.querySelectorAll('.profile-strip svg')).toHaveLength(4);
     expect(screen.getByText('4 ans')).toBeInTheDocument();
     expect(screen.getByText('Norauto International')).toBeInTheDocument();
-    expect(screen.getAllByRole('link', { name: /Télécharger mon CV/ })).toHaveLength(2);
+    expect(screen.getByRole('button', { name: /Télécharger mon CV/ })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Switch to English' }));
     expect(screen.getByText('4 years')).toBeInTheDocument();
-    expect(screen.getByText('2 years')).toBeInTheDocument();
+    expect(screen.getByText('Since 2025')).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('en');
     expect(screen.getByRole('heading', { name: /Engineering.*For financial services/ })).toBeInTheDocument();
   });
