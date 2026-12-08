@@ -33,8 +33,8 @@ export function ExperienceSection({ items, selectedIds, isSelectionMode, onEnabl
           <div className="filters" role="group" aria-label={text('filterLabel')}>
             {filters.map(item => <button type="button" key={item.value} className={filter === item.value ? 'active' : undefined} aria-pressed={filter === item.value} onClick={() => setFilter(item.value)}><Copy message={item.label} /></button>)}
           </div>
-          {!isSelectionMode ? <button className="button button-small cv-selection-trigger" type="button" onClick={onEnableSelection}>
-            <span>{locale === 'fr' ? 'Personnaliser mon CV' : 'Customize my résumé'}</span><span aria-hidden="true">＋</span>
+          {!isSelectionMode ? <button className="cv-selection-trigger" type="button" onClick={onEnableSelection} aria-label={locale === 'fr' ? 'Activer la sélection des expériences pour le CV' : 'Enable experience selection for résumé'} title={locale === 'fr' ? 'Personnaliser le CV' : 'Customize résumé'}>
+            <span aria-hidden="true">⋮</span>
           </button> : <div className="cv-selection-panel">
             <div className="cv-selection-toolbar">
               <span className="cv-selection-count">{locale === 'fr' ? `${selectedIds.length} expérience(s) retenue(s)` : `${selectedIds.length} experience(s) selected`}</span>
